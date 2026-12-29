@@ -248,14 +248,14 @@ export default function DinoGamePage() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#07111f] px-4 py-8 text-white">
+    <main className="min-h-screen bg-[#07111f] px-3 py-5 text-white sm:px-6 sm:py-8">
       <div className="mx-auto max-w-5xl">
-        <div className="mb-6 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+        <div className="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <p className="text-sm uppercase tracking-[0.32em] text-cyan-300">Chrome Dino</p>
             <h1 className="mt-2 text-3xl font-black sm:text-4xl">Offline Runner</h1>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-start">
             <ThemeToggle />
             <Link
               href="/"
@@ -267,7 +267,7 @@ export default function DinoGamePage() {
         </div>
 
         <div className="game-panel">
-          <div className="mb-4 flex items-center justify-between gap-4 text-sm font-semibold text-slate-200">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 text-sm font-semibold text-slate-200">
             <div className="rounded-full border border-slate-700 bg-slate-950/60 px-3 py-1.5">
               Score: <span className="text-cyan-300">{game.score}</span>
             </div>
@@ -318,7 +318,7 @@ export default function DinoGamePage() {
               <div className="game-overlay">
                 <div className="text-center">
                   <p className="text-sm uppercase tracking-[0.35em] text-slate-300">Ready</p>
-                  <h2 className="mt-3 text-3xl font-black text-white">Press space to jump</h2>
+                  <h2 className="mt-3 px-4 text-2xl font-black text-white sm:text-3xl">Press space to jump</h2>
                 </div>
               </div>
             )}
@@ -327,7 +327,7 @@ export default function DinoGamePage() {
               <div className="game-overlay">
                 <div className="rounded-2xl border border-red-400/40 bg-slate-950/80 px-6 py-5 text-center shadow-2xl shadow-red-500/20">
                   <p className="text-sm uppercase tracking-[0.3em] text-red-300">Game over</p>
-                  <h2 className="mt-3 text-3xl font-black text-white">Score: {game.score}</h2>
+                  <h2 className="mt-3 text-2xl font-black text-white sm:text-3xl">Score: {game.score}</h2>
                   <p className="mt-2 text-slate-300">Best: {game.highScore}</p>
                   <button
                     type="button"

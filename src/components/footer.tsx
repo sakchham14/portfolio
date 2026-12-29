@@ -9,7 +9,7 @@ export const Footer = () => {
           <p className="text-base text-neutral-400">Have a problem worth solving?</p>
           <a href={"mailto:" + ABOUT_CONTENT.email} className="text-base text-[#b8f26d] hover:text-white">{ABOUT_CONTENT.email} ↗</a>
         </div>
-        <div className="mt-12 flex justify-between text-xs text-neutral-700">
+        <div className="mt-12 flex flex-col gap-4 text-xs text-neutral-700 sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} Sakchham Maharjan</span>
           <div className="flex gap-4"><a href={ABOUT_CONTENT.github} target="_blank" rel="noopener noreferrer" className="hover:text-white">GitHub</a><a href={ABOUT_CONTENT.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white">LinkedIn</a></div>
         </div>

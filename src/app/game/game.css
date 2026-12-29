@@ -238,9 +238,15 @@
 }
 
 @media (max-width: 640px) {
+  .game-panel {
+    padding: 0.75rem;
+    border-radius: 18px;
+  }
+
   .game-screen {
     height: 260px;
     min-height: 240px;
+    border-radius: 14px;
   }
 
   .sun {
@@ -260,6 +266,10 @@
 }
 
 @media (max-width: 380px) {
+  .game-panel {
+    padding: 0.625rem;
+  }
+
   .game-screen {
     height: 220px;
     min-height: 200px;

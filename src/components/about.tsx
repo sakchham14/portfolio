@@ -8,9 +8,9 @@ export const About = () => {
         <div className="grid gap-6 text-base leading-7 text-neutral-400 sm:grid-cols-[1.5fr_1fr]">
           <p>{ABOUT_CONTENT.description}</p>
           <dl className="border-t border-[#242424] text-sm">
-            <div className="flex justify-between border-b border-[#242424] py-2.5"><dt className="text-neutral-600">Based in</dt><dd>{ABOUT_CONTENT.location}</dd></div>
-            <div className="flex justify-between border-b border-[#242424] py-2.5"><dt className="text-neutral-600">Focus</dt><dd>Systems &amp; web</dd></div>
-            <div className="flex justify-between border-b border-[#242424] py-2.5"><dt className="text-neutral-600">Education</dt><dd>BSc CSIT</dd></div>
+            <div className="flex justify-between gap-4 border-b border-[#242424] py-2.5"><dt className="text-neutral-600">Based in</dt><dd className="text-right">{ABOUT_CONTENT.location}</dd></div>
+            <div className="flex justify-between gap-4 border-b border-[#242424] py-2.5"><dt className="text-neutral-600">Focus</dt><dd className="text-right">Systems &amp; web</dd></div>
+            <div className="flex justify-between gap-4 border-b border-[#242424] py-2.5"><dt className="text-neutral-600">Education</dt><dd className="text-right">BSc CSIT</dd></div>
           </dl>
         </div>
       </div>
