@@ -1,7 +1,6 @@
 import { FloatingNav } from "@/components/nav";
 import { Hero } from "@/components/hero";
 import { Skills } from "@/components/skills";
-import { Projects } from "@/components/projects";
 import { About } from "@/components/about";
 import { Footer } from "@/components/footer";
 
@@ -11,7 +10,6 @@ export default function Home() {
       <FloatingNav />
       <Hero />
       <Skills />
-      <Projects />
       <About />
       <Footer />
     </main>
