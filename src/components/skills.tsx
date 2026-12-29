@@ -4,19 +4,19 @@ import { useState } from "react";
 import { SKILLS_DATA, SkillCategory } from "@/data/content";
 
 const categories: { id: SkillCategory; label: string; desc: string }[] = [
-  { id: "full-stack", label: "Full-Stack", desc: "Modern web apps with React, Next.js, and Node.js" },
-  { id: "system-admin", label: "Systems", desc: "Linux servers, Docker containers, and NGINX" },
-  { id: "automation", label: "Automation", desc: "Ansible, CI/CD pipelines, and network automation" },
+  { id: "systems", label: "Systems", desc: "Linux administration, storage, web services, and virtualization" },
+  { id: "networking", label: "Networking", desc: "Networks, monitoring, datacenter hardware, and secure access" },
+  { id: "automation", label: "Automation", desc: "Python, Bash, Git, reporting, and security hardening" },
 ];
 
 export const Skills = () => {
-  const [activeCategory, setActiveCategory] = useState<SkillCategory>("full-stack");
+  const [activeCategory, setActiveCategory] = useState<SkillCategory>("systems");
   const active = categories.find((category) => category.id === activeCategory) ?? categories[0];
 
   return (
     <section id="skills" className="border-t border-[#242424] py-12 sm:py-14">
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
-        <div className="mb-6 flex items-baseline justify-between"><h2 className="text-lg font-medium text-white">Skills</h2><span className="font-mono text-xs text-neutral-600">01</span></div>
+        <div className="mb-6 flex items-baseline justify-between"><h2 className="text-lg font-medium text-white">Skills</h2><span className="font-mono text-xs text-neutral-600">02</span></div>
         <div className="flex flex-wrap gap-x-4 gap-y-2 border-b border-[#242424] pb-4">
           {categories.map((category) => <button key={category.id} type="button" onClick={() => setActiveCategory(category.id)} className={activeCategory === category.id ? "text-sm text-[#b8f26d]" : "text-sm text-neutral-600 hover:text-neutral-300"}>{category.label}</button>)}
         </div>

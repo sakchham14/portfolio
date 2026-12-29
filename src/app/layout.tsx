@@ -4,26 +4,24 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Sakchham Maharjan — Full-Stack Developer & Systems/Network Engineer",
+  title: "Sakchham Maharjan — Systems, Network & Infrastructure Engineer",
   description:
-    "CSIT student specializing in Full-Stack Development, Network & System Administration, and Infrastructure Automation. Building cloud infrastructure, self-hosted services, and dynamic full-stack applications.",
+    "Systems, Network, and Infrastructure Engineer focused on Linux administration, datacenter operations, monitoring, virtualization, and automation.",
   keywords: [
     "Sakchham Maharjan",
-    "Full-Stack Developer",
+    "Infrastructure Engineer",
     "Network Engineer",
     "System Administration",
     "Infrastructure Automation",
-    "React",
-    "Next.js",
     "Linux",
     "Docker",
   ],
   authors: [{ name: "Sakchham Maharjan" }],
   creator: "Sakchham Maharjan",
   openGraph: {
-    title: "Sakchham Maharjan — Full-Stack Developer & Systems/Network Engineer",
+    title: "Sakchham Maharjan — Systems, Network & Infrastructure Engineer",
     description:
-      "CSIT student passionate about cloud infrastructure, self-hosted services, dynamic full-stack applications, and network automation.",
+      "Linux systems, datacenter operations, infrastructure monitoring, virtualization, and automation.",
     type: "website",
   },
   twitter: { card: "summary_large_image" },

@@ -1,123 +1,85 @@
 {
   "skills": {
-    "full-stack": [
-      {
-        "name": "React",
-        "level": 5,
-        "description": "Modern web interfaces with hooks, context, and state management",
-        "icon": "Rectangle"
-      },
-      {
-        "name": "Node.js",
-        "level": 4,
-        "description": "Backend services, APIs, and real-time applications",
-        "icon": "Server"
-      },
-      {
-        "name": "TypeScript",
-        "level": 5,
-        "description": "Typed JavaScript for scalable applications",
-        "icon": "Code"
-      },
-      {
-        "name": "Tailwind CSS",
-        "level": 4,
-        "description": "Utility-first styling with responsive design",
-        "icon": "Palette"
-      },
-      {
-        "name": "Framer Motion",
-        "level": 4,
-        "description": "Smooth animations and layout transitions",
-        "icon": "Sparkles"
-      },
-      {
-        "name": "Next.js",
-        "level": 4,
-        "description": "Full-stack React framework with App Router",
-        "icon": "Zap"
-      }
+    "systems": [
+      { "name": "Linux administration", "level": 5, "description": "RHEL, Rocky, AlmaLinux, Debian, Ubuntu, Arch, systemd, journald, cron, and rsync", "icon": "Terminal" },
+      { "name": "Storage & recovery", "level": 4, "description": "Manual partitioning, LVM, RAID concepts, bootloader configuration, and troubleshooting", "icon": "HardDrive" },
+      { "name": "Web services", "level": 4, "description": "Nginx, Apache, SSL/TLS with Certbot, SSH, and production service deployment", "icon": "Globe" },
+      { "name": "Virtualization & containers", "level": 4, "description": "VMware vSphere/ESXi, Proxmox, Docker, and self-hosted services", "icon": "Container" }
     ],
-    "system-admin": [
-      {
-        "name": "Linux",
-        "level": 5,
-        "description": "System administration, scripting, and service management",
-        "icon": "Terminal"
-      },
-      {
-        "name": "Docker",
-        "level": 4,
-        "description": "Containerization and orchestration",
-        "icon": "Container"
-      },
-      {
-        "name": "NGINX",
-        "level": 4,
-        "description": "Reverse proxy, load balancing, and web serving",
-        "icon": "Map"
-      },
-      {
-        "name": "Self-hosted services",
-        "level": 5,
-        "description": "Home lab, monitoring, and utility applications",
-        "icon": "Zap"
-      },
-      {
-        "name": "Bash/Python scripting",
-        "level": 5,
-        "description": "automation and system utilities",
-        "icon": "Branch"
-      },
-      {
-        "name": "Network configuration",
-        "level": 4,
-        "description": "Virtual networks and infrastructure",
-        "icon": "Link"
-      }
+    "networking": [
+      { "name": "TCP/IP & DNS", "level": 4, "description": "Network fundamentals, DNS administration, and service connectivity", "icon": "Network" },
+      { "name": "VLANs & SSH", "level": 4, "description": "Virtual networks, secure remote access, and infrastructure operations", "icon": "Link" },
+      { "name": "Monitoring", "level": 4, "description": "Zabbix and Grafana dashboards for infrastructure health and incident visibility", "icon": "Activity" },
+      { "name": "Datacenter hardware", "level": 4, "description": "HPE BladeSystem, PAC SmartRow power and cooling, and rack maintenance", "icon": "Server" }
     ],
     "automation": [
-      {
-        "name": "Infrastructure scripts",
-        "level": 5,
-        "description": "Automation of deployment and management tasks",
-        "icon": "Code"
-      },
-      {
-        "name": "CI/CD pipelines",
-        "level": 4,
-        "description": "GitHub Actions and automated testing",
-        "icon": "Zap"
-      },
-      {
-        "name": "Ansible/Terraform",
-        "level": 4,
-        "description": "IaC for infrastructure provisioning",
-        "icon": "Layout"
-      },
-      {
-        "name": "Network automation",
-        "level": 4,
-        "description": "Scripts for network management and monitoring",
-        "icon": "ArrowPath"
-      },
-      {
-        "name": "Bash/Zsh",
-        "level": 5,
-        "description": "Shell scripting for task automation",
-        "icon": "Zap"
-      }
+      { "name": "Python", "level": 4, "description": "CLI tools, report generation, Excel automation, and operational data processing", "icon": "Code" },
+      { "name": "Bash scripting", "level": 4, "description": "System utilities, CLI log analysis, and repeatable administration workflows", "icon": "Terminal" },
+      { "name": "Git & GitHub", "level": 4, "description": "Version control and collaborative engineering workflows", "icon": "GitBranch" },
+      { "name": "Security hardening", "level": 4, "description": "UFW, firewalld, iptables, Fail2ban, SSH hardening, and permissions", "icon": "Shield" }
     ]
+  },
+  "experience": [
+    {
+      "role": "NOC Datacenter Technician",
+      "company": "SilverLining Pvt. Ltd.",
+      "location": "Kamalpokhari, Nepal",
+      "duration": "3 months",
+      "details": [
+        "Monitored more than 1,000 public and private servers, routers, switches, and dark fiber cores using Zabbix and Grafana.",
+        "Managed HPE BladeSystem servers and PAC SmartRow power and cooling infrastructure.",
+        "Handled client escalations, datacenter site visits, and on-site hardware and network troubleshooting.",
+        "Prepared periodic operational and incident reports for internal teams and enterprise clients."
+      ]
+    },
+    {
+      "role": "Intern — Systems & NOC",
+      "company": "SilverLining Pvt. Ltd.",
+      "location": "Kamalpokhari, Nepal",
+      "duration": "3 months",
+      "details": [
+        "Supported NOC monitoring workflows and routine datacenter maintenance across client environments.",
+        "Automated Excel-based reporting and operational data processing with Python scripts.",
+        "Built a custom report generator to streamline daily and weekly NOC reporting.",
+        "Assisted with client communications, technical documentation, and datacenter site visits."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Self-Hosted Multi-Service Infrastructure",
+      "type": "Homelab",
+      "stack": "Linux · Docker · Nginx · Tailscale · Zabbix",
+      "details": [
+        "Deployed and maintained a containerized multi-service Linux environment behind an Nginx reverse proxy with SSL/TLS.",
+        "Configured secure remote mesh networking with Tailscale and network-wide DNS ad-blocking with Pi-hole and AdGuard Home.",
+        "Implemented monitoring, alerting, and log tracking with Zabbix, secured with UFW and Fail2ban."
+      ]
+    },
+    {
+      "title": "Custom vSphere Replication Report Generator",
+      "type": "Automation tool",
+      "stack": "Python · Linux · Excel automation",
+      "details": [
+        "Built a Python CLI tool to automate daily VMware vSphere replication status reports.",
+        "Standardized reporting across multiple clients and datacenters, reducing repetitive operational work."
+      ]
+    }
+  ],
+  "education": {
+    "degree": "BSc. Computer Science and Information Technology",
+    "period": "2022 — ongoing",
+    "institution": "Prime College · Tribhuvan University",
+    "location": "Kathmandu, Nepal",
+    "coursework": "Computer Networks, Operating Systems, Linux Administration, Database Management Systems, Distributed Systems, Computer Architecture, Data Structures & Algorithms, Software Engineering"
   },
   "about": {
     "name": "Sakchham Maharjan",
-    "title": "Full-Stack Developer & Systems/Network Engineer",
-    "subtitle": "CSIT Student passionate about cloud infrastructure, self-hosted services, dynamic full-stack applications, and network automation",
-    "description": "I'm a CSIT (Computer Science & Information Technology) student with a strong foundation in full-stack web development, system architecture, Linux administration, and infrastructure automation. I specialize in building scalable web applications and managing complex system environments. My journey combines modern web technologies with practical system administration experience, from self-hosted services to dynamic full-stack platforms.",
+    "title": "Systems, Network & Infrastructure Engineer",
+    "subtitle": "System, Network, and Infrastructure Engineer focused on Linux administration, datacenter operations, monitoring, and automation",
+    "description": "I work across Linux systems, production datacenter operations, network services, virtualization, monitoring, and Python/Bash automation. I enjoy making infrastructure easier to observe, secure, and operate through practical tooling and clear processes.",
     "location": "Kathmandu, Nepal",
-    "email": "sakchhammaharjan14@gmail.com",
-    "linkedin": "https://linkedin.com/in/sakchham-maharjan",
     "github": "https://github.com/sakchham14",
-    "twitter": "https://twitter.com/sakchhamdev"
+    "linkedin": "https://linkedin.com/in/sakchham14"
   }
 }
