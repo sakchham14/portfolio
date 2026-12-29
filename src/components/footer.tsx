@@ -1,60 +1,19 @@
-import React from "react"
-import { ABOUT_CONTENT } from "@/data/content"
-import { Mail, Terminal, ArrowUpRight } from "lucide-react"
+import { ABOUT_CONTENT } from "@/data/content";
 
 export const Footer = () => {
   return (
-    <footer id="contact" className="py-24 px-6 border-t border-white/10 relative bg-app-deep">
-      <div className="max-w-5xl mx-auto">
-        <div className="bg-gradient-to-br from-white/[0.07] via-white/[0.02] to-white/[0.04] p-12 rounded-3xl border border-white/15 text-center relative overflow-hidden mb-16">
-          
-          <h3 className="text-3xl sm:text-4xl font-bold text-white mb-4 relative z-10 drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
-            Let&apos;s Build Something Amazing Together
-          </h3>
-          <p className="max-w-xl mx-auto text-slate-300 text-base mb-8 relative z-10">
-            Whether you have an infrastructure challenge, a full-stack project, or want to talk about networking and DevOps—my inbox is always open.
-          </p>
-          <a
-            href={`mailto:${ABOUT_CONTENT.email}`}
-            className="inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold hover:scale-[1.02] transition-transform relative z-10"
-          >
-            <Mail className="h-4 w-4" />
-            <span>{ABOUT_CONTENT.email}</span>
-            <ArrowUpRight className="h-4 w-4" />
-          </a>
+    <footer id="contact" className="border-t border-[#242424] px-5 py-10 sm:px-8">
+      <div className="mx-auto max-w-3xl">
+        <div className="mb-5 flex items-baseline justify-between"><h2 className="text-sm font-medium text-white">Contact</h2><span className="font-mono text-[11px] text-neutral-600">04</span></div>
+        <div className="flex flex-col gap-3 border-t border-[#242424] pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-neutral-400">Have a problem worth solving?</p>
+          <a href={"mailto:" + ABOUT_CONTENT.email} className="text-sm text-[#b8f26d] hover:text-white">{ABOUT_CONTENT.email} ↗</a>
         </div>
-
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 text-sm text-slate-400">
-          <div className="flex items-center gap-2 font-mono text-cyan-400">
-            <Terminal className="h-4 w-4" />
-            <span>Sakchham Maharjan • CSIT Student & Systems Engineer</span>
-          </div>
-          <div className="flex items-center gap-6">
-            <a
-              href={ABOUT_CONTENT.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
-            >
-              GitHub
-            </a>
-            <a
-              href={ABOUT_CONTENT.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
-            >
-              LinkedIn
-            </a>
-            <a
-              href={`mailto:${ABOUT_CONTENT.email}`}
-              className="hover:text-white transition-colors"
-            >
-              Email
-            </a>
-          </div>
+        <div className="mt-12 flex justify-between text-[11px] text-neutral-700">
+          <span>© {new Date().getFullYear()} Sakchham Maharjan</span>
+          <div className="flex gap-4"><a href={ABOUT_CONTENT.github} target="_blank" rel="noopener noreferrer" className="hover:text-white">GitHub</a><a href={ABOUT_CONTENT.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white">LinkedIn</a></div>
         </div>
       </div>
     </footer>
-  )
-}
+  );
+};

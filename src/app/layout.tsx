@@ -36,8 +36,8 @@ export default function RootLayout({
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
   return (
-    <html lang="en" className="h-full antialiased dark" suppressHydrationWarning>
-      <body className="min-h-full w-full flex flex-col bg-[#070b18] font-sans text-slate-100">
+    <html lang="en" className="dark">
+      <body className="min-h-screen bg-[#050505] text-neutral-100 antialiased">
         <ThemeProvider>{children}</ThemeProvider>
         {gaId && <GoogleAnalytics gaId={gaId} />}
       </body>
