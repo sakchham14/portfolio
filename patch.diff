@@ -1,0 +1,53 @@
+--- src/app/game/page.tsx
++++ src/app/game/page.tsx
+@@ -71,28 +71,9 @@
+   const syncHighScore = async (score: number) => {
+-    setIsSaving(true);
+-    try {
+-      const response = await fetch("/api/highscore", {
+-        method: "POST",
+-        headers: {
+-          "Content-Type": "application/json",
+-          "x-game-key": process.env.NEXT_PUBLIC_GAME_KEY ?? "",
+-        },
+-        body: JSON.stringify({ score }),
+-      });
+-
+-      if (!response.ok) {
+-        return;
+-      }
+-
+-      const data = (await response.json()) as { highScore?: number };
+-      if (typeof data.highScore === "number") {
+-        setGame((prev) => ({ ...prev, highScore: data.highScore ?? prev.highScore }));
+-      }
+-    } catch {
+-      // Keep the game playable even if the server save fails.
+-    } finally {
+-      setIsSaving(false);
+-    }
++    localStorage.setItem("dino-high-score", score.toString());
++    setGame((prev) => ({ ...prev, highScore: score }));
+   };
+ 
+   useEffect(() => {
+-    const loadHighScore = async () => {
+-      try {
+-        const response = await fetch("/api/highscore");
+-        if (!response.ok) {
+-          return;
+-        }
+-
+-        const data = (await response.json()) as { highScore?: number };
+-        if (typeof data.highScore === "number") {
+-          setGame((prev) => ({ ...prev, highScore: data.highScore ?? prev.highScore }));
+-        }
+-      } catch {
+-        // Keep the default high score when the API is unavailable.
+-      }
+-    };
+-
+-    void loadHighScore();
++    const saved = localStorage.getItem("dino-high-score");
++    if (saved) setGame((prev) => ({ ...prev, highScore: parseInt(saved) }));
+   }, []);

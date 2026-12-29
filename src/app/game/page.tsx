@@ -63,57 +63,22 @@ function intersects(
 }
 
 export default function DinoGamePage() {
-  const [game, setGame] = useState<GameState>(() => createInitialState());
-  const [isSaving, setIsSaving] = useState(false);
+  const [game, setGame] = useState<GameState>(() => {
+    let hs = 0;
+    if (typeof window !== "undefined") {
+      const val = localStorage.getItem("dino-high-score");
+      if (val) hs = parseInt(val, 10) || 0;
+    }
+    return createInitialState(hs);
+  });
+
   const gameRef = useRef<HTMLDivElement | null>(null);
   const savedRef = useRef(false);
 
-  const syncHighScore = async (score: number) => {
-    setIsSaving(true);
-    try {
-      const response = await fetch("/api/highscore", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-game-key": process.env.NEXT_PUBLIC_GAME_KEY ?? "",
-        },
-        body: JSON.stringify({ score }),
-      });
-
-      if (!response.ok) {
-        return;
-      }
-
-      const data = (await response.json()) as { highScore?: number };
-      if (typeof data.highScore === "number") {
-        setGame((prev) => ({ ...prev, highScore: data.highScore ?? prev.highScore }));
-      }
-    } catch {
-      // Keep the game playable even if the server save fails.
-    } finally {
-      setIsSaving(false);
-    }
+  const syncHighScore = (score: number) => {
+    localStorage.setItem("dino-high-score", score.toString());
+    setGame((prev) => ({ ...prev, highScore: score }));
   };
-
-  useEffect(() => {
-    const loadHighScore = async () => {
-      try {
-        const response = await fetch("/api/highscore");
-        if (!response.ok) {
-          return;
-        }
-
-        const data = (await response.json()) as { highScore?: number };
-        if (typeof data.highScore === "number") {
-          setGame((prev) => ({ ...prev, highScore: data.highScore ?? prev.highScore }));
-        }
-      } catch {
-        // Keep the default high score when the API is unavailable.
-      }
-    };
-
-    void loadHighScore();
-  }, []);
 
   useEffect(() => {
     if (!game.running) {
@@ -372,7 +337,7 @@ export default function DinoGamePage() {
                     }}
                     className="mt-5 inline-flex items-center rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-2.5 font-semibold text-white shadow-[0_0_25px_rgba(34,211,238,0.35)] transition hover:scale-[1.02]"
                   >
-                    {isSaving ? "Saving..." : "Play again"}
+                    Play again
                   </button>
                 </div>
               </div>

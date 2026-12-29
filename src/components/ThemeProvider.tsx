@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useState } from "react";
 
 export type Theme = "dark" | "light";
 
@@ -15,6 +15,7 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 const STORAGE_KEY = "portfolio-theme";
 
 function applyTheme(theme: Theme) {
+  if (typeof document === "undefined") return;
   const root = document.documentElement;
   root.setAttribute("data-theme", theme);
   root.classList.toggle("dark", theme === "dark");
@@ -22,21 +23,27 @@ function applyTheme(theme: Theme) {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("dark");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY) as Theme | null;
-    const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
-    const initial = stored ?? (prefersLight ? "light" : "dark");
-    applyTheme(initial);
-    setThemeState(initial);
-    setMounted(true);
-  }, []);
+  const [theme, setThemeState] = useState<Theme>(() => {
+    if (typeof window !== "undefined") {
+      const stored = localStorage.getItem(STORAGE_KEY) as Theme | null;
+      if (stored) {
+        applyTheme(stored);
+        return stored;
+      }
+      if (window.matchMedia("(prefers-color-scheme: light)").matches) {
+        applyTheme("light");
+        return "light";
+      }
+    }
+    applyTheme("dark");
+    return "dark";
+  });
 
   const setTheme = (next: Theme) => {
     setThemeState(next);
-    localStorage.setItem(STORAGE_KEY, next);
+    if (typeof window !== "undefined") {
+      localStorage.setItem(STORAGE_KEY, next);
+    }
     applyTheme(next);
   };
 
